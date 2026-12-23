@@ -21,33 +21,30 @@
       --radius: 18px;
       --shadow: 0 8px 24px rgba(15, 76, 146, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 92px; }
+    body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 94px; }
     .app-shell { max-width: 560px; margin: 0 auto; min-height: 100vh; background: var(--bg); }
 
-    /* Top Bar */
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; background: rgba(255, 255, 255, 0.96);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 14px; background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--primary); }
-    .brand-badge { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; display: grid; place-items: center; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.08rem; color: var(--primary); }
+    .brand-badge { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; display: grid; place-items: center; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .acc-btn {
+      border: 1px solid var(--border); background: #eef4ff; color: var(--primary);
+      padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
     .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
-    .lang-toggle button { border: none; background: transparent; padding: 5px 10px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .lang-toggle button { border: none; background: transparent; padding: 4px 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--muted); }
     .lang-toggle button.active { background: var(--primary); color: #fff; }
 
-    /* Notice Bar */
-    .notice-bar {
-      background: #fff3e0; color: #bf360c; font-size: 0.85rem; font-weight: 600;
-      padding: 6px 12px; border-bottom: 1px solid #ffe0b2; white-space: nowrap; overflow: hidden;
-    }
-    .notice-bar marquee { vertical-align: middle; }
+    .notice-bar { background: #fff3e0; color: #bf360c; font-size: 0.84rem; font-weight: 600; padding: 6px 12px; border-bottom: 1px solid #ffe0b2; }
 
-    /* Hero Slider */
-    .hero { position: relative; height: 195px; overflow: hidden; background: #101827; }
+    .hero { position: relative; height: 190px; overflow: hidden; background: #101827; }
     .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.5s ease; display: flex; align-items: flex-end; }
     .hero-slide.active { opacity: 1; }
     .hero-overlay { width: 100%; padding: 24px 16px 14px; background: linear-gradient(to top, rgba(0,0,0,0.78), transparent); color: #fff; }
@@ -55,82 +52,63 @@
     .hero-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.45); cursor: pointer; }
     .hero-dots span.active { width: 22px; background: #fff; }
 
-    /* Search */
     .search-wrap { padding: 12px 16px 6px; }
     .search-box { display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border); }
-    .search-box input { flex: 1; border: none; outline: none; padding: 8px 12px; font-size: 0.96rem; font-family: inherit; }
+    .search-box input { flex: 1; border: none; outline: none; padding: 8px 12px; font-size: 0.95rem; font-family: inherit; }
     .search-box button { border: none; background: var(--accent); color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 12px; cursor: pointer; font-family: inherit; }
 
-    /* Category Grid */
-    .grid-cat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 16px 14px; }
-    .cat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px 6px; text-align: center; cursor: pointer; box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
+    .grid-cat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 16px 12px; }
+    .cat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 6px; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
     .cat-card.active { border: 2px solid var(--primary); }
-    .cat-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .cat-icon { width: 42px; height: 42px; margin: 0 auto 6px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }
-    .cat-title { font-weight: 700; font-size: 0.88rem; }
+    .cat-icon { width: 40px; height: 40px; margin: 0 auto 5px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem; }
+    .cat-title { font-weight: 700; font-size: 0.86rem; }
 
-    /* Area Pills */
     .area-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px; scrollbar-width: none; }
     .area-scroll::-webkit-scrollbar { display: none; }
-    .area-pill {
-      white-space: nowrap; border: 1px solid var(--border); background: #fff; color: var(--ink);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
+    .area-pill { white-space: nowrap; border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 600; cursor: pointer; font-family: inherit; }
     .area-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* CTA Banner */
-    .add-cta {
-      margin: 0 16px 14px; background: linear-gradient(135deg, var(--accent), #f57c00);
-      color: #fff; border: none; width: calc(100% - 32px); padding: 12px 16px; border-radius: 14px;
-      font-family: inherit; font-size: 0.96rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow);
-      display: flex; align-items: center; justify-content: space-between;
-    }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px 14px; }
+    .cta-btn { border: none; color: #fff; padding: 11px 12px; border-radius: 14px; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+    .cta-add { background: linear-gradient(135deg, var(--accent), #f57c00); }
+    .cta-pro { background: linear-gradient(135deg, var(--primary), #1b6ec2); }
 
-    /* Section & Cards */
     .section { padding: 0 16px 18px; }
-    .banner-blue { background: linear-gradient(135deg, #0f4c92, #1b6ec2); color: #fff; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+    .banner-blue { background: linear-gradient(135deg, #0f4c92, #1b6ec2); color: #fff; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .export-btn { border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.16); color: #fff; padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+
     .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
     .item-card.featured { border-left: 5px solid var(--accent); }
-    .item-title { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .item-title { font-weight: 700; font-size: 1rem; }
     .item-meta { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tag { background: #eef4ff; color: var(--primary); padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .tag { background: #eef4ff; color: var(--primary); padding: 3px 9px; border-radius: 999px; font-size: 0.77rem; font-weight: 600; }
     .tag-feat { background: #fff3e0; color: #e65100; }
     .tag-user { background: #e8f5e9; color: #2e7d32; }
+    .tag-pro { background: #ede9fe; color: #5b21b6; }
 
     .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .act-btn {
-      text-decoration: none; border: 1px solid var(--border); background: #f8fafc; color: var(--ink);
-      padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
+    .act-btn { text-decoration: none; border: 1px solid var(--border); background: #f8fafc; color: var(--ink); padding: 5px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit; }
     .act-call { background: var(--primary); color: #fff; border-color: var(--primary); }
     .act-wa { background: #e8f8ef; color: #15803d; border-color: #bbf7d0; }
+    .act-book { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
     .act-save.saved { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .act-del { color: #991b1b; background: #fee2e2; border-color: #fecaca; }
     .act-report { color: #b91c1c; background: #fef2f2; border-color: #fecaca; margin-left: auto; }
 
-    /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 440px; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.22); }
+    .modal { background: #fff; width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
     .modal h3 { margin-bottom: 12px; color: var(--primary); }
     .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.94rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.87rem; margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.93rem; }
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
     .btn-save { flex: 1; background: var(--primary); color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .btn-cancel { background: #e8eef5; color: var(--ink); border: none; padding: 11px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
-      width: 100%; max-width: 560px; background: #fff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px; z-index: 30;
-    }
-    .nav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.78rem; color: var(--muted); cursor: pointer; font-family: inherit; padding: 6px 4px; border-radius: 12px; }
+    .bottom-nav { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 560px; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 4px; z-index: 30; }
+    .nav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.74rem; color: var(--muted); cursor: pointer; font-family: inherit; padding: 6px 2px; border-radius: 12px; }
     .nav-btn.active { background: #eef4ff; color: var(--primary); font-weight: 700; }
   </style>
 </head>
@@ -141,58 +119,91 @@
         <div class="brand-badge">পা</div>
         <span id="brandTitle">আমার পাবনা</span>
       </div>
-      <div class="lang-toggle">
-        <button id="btnEn" onclick="setLang('en')">EN</button>
-        <button id="btnBn" class="active" onclick="setLang('bn')">বাংলা</button>
+      <div class="top-actions">
+        <button class="acc-btn" id="accBtn" onclick="openAccountModal()">👤 অ্যাকাউন্ট</button>
+        <div class="lang-toggle">
+          <button id="btnEn" onclick="setLang('en')">EN</button>
+          <button id="btnBn" class="active" onclick="setLang('bn')">বাংলা</button>
+        </div>
       </div>
     </header>
 
     <div class="notice-bar">
-      <marquee scrollamount="4" id="noticeText">📢 জরুরি প্রয়োজনে ৯৯৯ ও স্বাস্থ্য পরামর্শে ১৬২৬৩ নম্বরে কল করুন • রক্তদাতা ও বাসা ভাড়ার নতুন তথ্য যোগ করতে নিচের বাটনে ক্লিক করুন।</marquee>
+      <marquee scrollamount="4">📢 জরুরি প্রয়োজনে ৯৯৯ ও স্বাস্থ্য পরামর্শে ১৬২৬৩ • প্লাম্বার/ইলেকট্রিশিয়ান হিসেবে সেবা দিতে চাইলে "সেবা দিন" বাটনে ক্লিক করুন।</marquee>
     </div>
 
     <section class="hero" id="heroSlider"></section>
 
     <div class="search-wrap">
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="হাসপাতাল, রক্ত, ডাক্তার, বাসা ভাড়া..." oninput="renderResults()" />
+        <input id="searchInput" type="text" placeholder="হাসপাতাল, প্লাম্বার, রক্ত, ডাক্তার, বাসা ভাড়া..." oninput="renderResults()" />
         <button id="searchBtn" onclick="renderResults()">খুঁজুন</button>
       </div>
     </div>
 
     <section class="grid-cat" id="categoryGrid"></section>
-
     <div class="area-scroll" id="areaPills"></div>
 
-    <button class="add-cta" id="addBtn" onclick="openModal()">
-      <span>➕ নতুন তথ্য / রক্তদাতা / বিজ্ঞাপন যোগ করুন</span>
-      <span>›</span>
-    </button>
+    <div class="cta-row">
+      <button class="cta-btn cta-add" onclick="openAddModal('rent')">➕ তথ্য / ভাড়া দিন</button>
+      <button class="cta-btn cta-pro" onclick="openProviderModal()">🔧 প্লাম্বার / সেবা দিন</button>
+    </div>
 
     <section class="section" id="contentArea"></section>
 
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span id="navHome">হোম</span></button>
+      <button class="nav-btn" data-tab="services" onclick="switchTab('services')">🔧<span id="navServices">সেবা</span></button>
       <button class="nav-btn" data-tab="blood" onclick="switchTab('blood')">🩸<span id="navBlood">রক্ত</span></button>
       <button class="nav-btn" data-tab="saved" onclick="switchTab('saved')">⭐<span id="navSaved">সেভড</span></button>
-      <button class="nav-btn" data-tab="emergency" onclick="switchTab('emergency')">📞<span id="navEmergency">জরুরি</span></button>
+      <button class="nav-btn" data-tab="mine" onclick="switchTab('mine')">📋<span id="navMine">আমার</span></button>
     </nav>
   </div>
 
-  <!-- Submission Modal -->
+  <!-- Account Modal -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <h3>অ্যাকাউন্ট / প্রোফাইল</h3>
+      <div id="accountStatus" style="margin-bottom:12px;font-size:0.9rem;color:var(--muted);"></div>
+      <form onsubmit="saveAccount(event)">
+        <div class="form-group">
+          <label>আপনার নাম</label>
+          <input id="accName" type="text" placeholder="নাম লিখুন" required />
+        </div>
+        <div class="form-group">
+          <label>মোবাইল নম্বর</label>
+          <input id="accPhone" type="tel" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>অ্যাকাউন্টের ধরন</label>
+          <select id="accRole">
+            <option value="সাধারণ ব্যবহারকারী">সাধারণ ব্যবহারকারী</option>
+            <option value="সেবাদাতা (প্লাম্বার / মিস্ত্রি)">সেবাদাতা (প্লাম্বার / মিস্ত্রি)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal('accountModal')">বন্ধ</button>
+          <button type="button" class="btn-cancel" onclick="logoutAccount()">লগআউট</button>
+          <button type="submit" class="btn-save">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Listing Modal -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
-      <h3 id="modalTitle">নতুন তথ্য / বিজ্ঞাপন দিন</h3>
+      <h3>নতুন তথ্য / বিজ্ঞাপন দিন</h3>
       <form onsubmit="saveSubmission(event)">
         <div class="form-group">
           <label>ক্যাটাগরি</label>
           <select id="inCat" required>
-            <option value="blood">রক্তদাতা / ব্লাড ব্যাংক</option>
             <option value="rent">বাসা ভাড়া</option>
-            <option value="services">মিস্ত্রি ও সেবা</option>
+            <option value="blood">রক্তদাতা / ব্লাড ব্যাংক</option>
             <option value="doctor">ডাক্তারের চেম্বার</option>
             <option value="hospital">হাসপাতাল ও ক্লিনিক</option>
             <option value="jobs">চাকরি</option>
+            <option value="market">বাজার ও দোকান</option>
           </select>
         </div>
         <div class="form-group">
@@ -209,19 +220,66 @@
         </div>
         <div class="form-group">
           <label>শিরোনাম</label>
-          <input id="inTitle" type="text" placeholder="নাম / বাসার বিবরণ / রক্তের গ্রুপ" required />
+          <input id="inTitle" type="text" required />
         </div>
         <div class="form-group">
           <label>বিস্তারিত তথ্য</label>
-          <input id="inMeta" type="text" placeholder="ঠিকানা, সময় বা ভাড়া" required />
+          <input id="inMeta" type="text" required />
         </div>
         <div class="form-group">
           <label>মোবাইল নম্বর</label>
           <input id="inPhone" type="tel" placeholder="01XXXXXXXXX" />
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button>
-          <button type="submit" class="btn-save">তালিকায় যুক্ত করুন</button>
+          <button type="button" class="btn-cancel" onclick="closeModal('addModal')">বাতিল</button>
+          <button type="submit" class="btn-save">যুক্ত করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Service Provider / Plumber Modal -->
+  <div class="modal-backdrop" id="providerModal">
+    <div class="modal">
+      <h3>প্লাম্বার / সেবাদাতা হিসেবে নিবন্ধন</h3>
+      <form onsubmit="saveProvider(event)">
+        <div class="form-group">
+          <label>সেবার ধরন</label>
+          <select id="proTrade" required>
+            <option value="প্লাম্বার">প্লাম্বার ও স্যানিটারি মিস্ত্রি</option>
+            <option value="ইলেকট্রিশিয়ান">ইলেকট্রিশিয়ান</option>
+            <option value="এসি টেকনিশিয়ান">এসি ও ফ্রিজ টেকনিশিয়ান</option>
+            <option value="রাজমিস্ত্রি / রঙমিস্ত্রি">রাজমিস্ত্রি / রঙমিস্ত্রি</option>
+            <option value="হোম সার্ভিস">অন্যান্য লোকাল সেবা</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>নাম / প্রতিষ্ঠানের নাম</label>
+          <input id="proName" type="text" placeholder="যেমন: করিম প্লাম্বিং সার্ভিস" required />
+        </div>
+        <div class="form-group">
+          <label>এলাকা</label>
+          <select id="proArea" required>
+            <option value="পাবনা সদর">পাবনা সদর</option>
+            <option value="ঈশ্বরদী">ঈশ্বরদী</option>
+            <option value="রূপপুর">রূপপুর</option>
+            <option value="চাটমোহর">চাটমোহর</option>
+            <option value="বেড়া">বেড়া</option>
+            <option value="সাঁথিয়া">সাঁথিয়া</option>
+            <option value="সুজানগর">সুজানগর</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>অভিজ্ঞতা ও চার্জ</label>
+          <input id="proMeta" type="text" placeholder="যেমন: ৫ বছরের অভিজ্ঞতা • ভিজিট ৩০০ টাকা" required />
+        </div>
+        <div class="form-group">
+          <label>মোবাইল নম্বর</label>
+          <input id="proPhone" type="tel" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal('providerModal')">বাতিল</button>
+          <button type="submit" class="btn-save">সেবা প্রকাশ করুন</button>
         </div>
       </form>
     </div>
@@ -236,9 +294,9 @@
     const categories = [
       { id: "emergency", bn: "জরুরি নম্বর", en: "Emergency", icon: "📞", bg: "#fdecec" },
       { id: "hospital",  bn: "হাসপাতাল",    en: "Hospitals", icon: "🏥", bg: "#e8f1ff" },
+      { id: "services",  bn: "প্লাম্বার/সেবা", en: "Services", icon: "🔧", bg: "#f2ebff" },
       { id: "blood",     bn: "রক্তদাতা",    en: "Blood",     icon: "🩸", bg: "#ffe4e6" },
       { id: "doctor",    bn: "ডাক্তার",     en: "Doctors",   icon: "👨‍⚕️", bg: "#e0f2fe" },
-      { id: "services",  bn: "সেবা",        en: "Services",  icon: "🔧", bg: "#f2ebff" },
       { id: "transport", bn: "বাস-ট্রেন",   en: "Transport", icon: "🚆", bg: "#fff4e5" },
       { id: "rent",      bn: "বাসা ভাড়া",   en: "Rentals",   icon: "🏠", bg: "#e7f8f5" },
       { id: "edu",       bn: "স্কুল-কলেজ",  en: "Education", icon: "🎓", bg: "#fff9e6" },
@@ -248,12 +306,51 @@
     const areas = ["সব এলাকা", "পাবনা সদর", "ঈশ্বরদী", "রূপপুর", "চাটমোহর", "বেড়া", "সাঁথিয়া", "সুজানগর"];
 
     let pabnaData = {};
+    let currentUser = JSON.parse(localStorage.getItem("pabnaUser") || "null");
     let userSubmissions = JSON.parse(localStorage.getItem("pabnaUserData") || "{}");
     let savedItems = JSON.parse(localStorage.getItem("pabnaSaved") || "[]");
+    let bookings = JSON.parse(localStorage.getItem("pabnaBookings") || "[]");
     let currentLang = "bn";
-    let activeCategory = location.hash ? location.hash.replace("#", "") : "hospital";
+    let activeCategory = location.hash ? location.hash.replace("#", "") : "services";
     let activeArea = "সব এলাকা";
     let slideIndex = 0;
+
+    function updateAccountUI() {
+      const btn = document.getElementById("accBtn");
+      btn.textContent = currentUser ? `👤 ${currentUser.name.split(" ")[0]}` : "👤 অ্যাকাউন্ট";
+    }
+
+    function openAccountModal() {
+      const status = document.getElementById("accountStatus");
+      if (currentUser) {
+        status.textContent = `লগইন করা আছে: ${currentUser.name} (${currentUser.role}) • ${currentUser.phone}`;
+        document.getElementById("accName").value = currentUser.name;
+        document.getElementById("accPhone").value = currentUser.phone;
+        document.getElementById("accRole").value = currentUser.role;
+      } else {
+        status.textContent = "নতুন অ্যাকাউন্ট তৈরি করতে নিচের তথ্য দিন।";
+      }
+      document.getElementById("accountModal").classList.add("open");
+    }
+
+    function saveAccount(e) {
+      e.preventDefault();
+      currentUser = {
+        name: document.getElementById("accName").value.trim(),
+        phone: document.getElementById("accPhone").value.trim(),
+        role: document.getElementById("accRole").value
+      };
+      localStorage.setItem("pabnaUser", JSON.stringify(currentUser));
+      updateAccountUI();
+      closeModal("accountModal");
+    }
+
+    function logoutAccount() {
+      currentUser = null;
+      localStorage.removeItem("pabnaUser");
+      updateAccountUI();
+      closeModal("accountModal");
+    }
 
     async function loadCityData() {
       try {
@@ -261,17 +358,21 @@
         if (!res.ok) throw new Error();
         pabnaData = await res.json();
       } catch (e) {
-        pabnaData = {
-          emergency: [{ title: "জাতীয় জরুরি সেবা", meta: "২৪ ঘণ্টা জরুরি সহায়তা", area: "সব এলাকা", phone: "999", tag: "২৪ ঘণ্টা", featured: true }]
-        };
+        pabnaData = { services: [], emergency: [] };
       }
       renderResults();
     }
 
     function getCombinedList(catId) {
       if (catId === "saved") return savedItems;
+      if (catId === "mine") {
+        const minePosts = Object.entries(userSubmissions).flatMap(([cat, arr]) =>
+          (arr || []).map((item, idx) => ({ ...item, _cat: cat, _idx: idx }))
+        );
+        return [...bookings.map(b => ({ ...b, tag: "সার্ভিস রিকোয়েস্ট" })), ...minePosts];
+      }
       const base = pabnaData[catId] || [];
-      const added = userSubmissions[catId] || [];
+      const added = (userSubmissions[catId] || []).map((item, idx) => ({ ...item, _cat: catId, _idx: idx }));
       return [...added, ...base];
     }
 
@@ -310,15 +411,12 @@
       `).join("");
     }
 
-    function selectArea(a) {
-      activeArea = a;
-      renderAreas();
-      renderResults();
-    }
+    function selectArea(a) { activeArea = a; renderAreas(); renderResults(); }
 
     function selectCategory(id) {
       activeCategory = id;
       location.hash = id;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id || (id === "services" && b.dataset.tab === "services")));
       renderCategories();
       renderResults();
       document.getElementById("contentArea").scrollIntoView({ behavior: "smooth" });
@@ -330,6 +428,25 @@
       else selectCategory(tab);
     }
 
+    function requestService(title, area) {
+      const requester = currentUser ? `${currentUser.name} (${currentUser.phone})` : "অতিথি ব্যবহারকারী";
+      bookings.unshift({
+        title: `রিকোয়েস্ট: ${title}`,
+        meta: `আবেদনকারী: ${requester} • এলাকা: ${area || "পাবনা"}`,
+        area: area || "পাবনা সদর",
+        isUser: true
+      });
+      localStorage.setItem("pabnaBookings", JSON.stringify(bookings));
+      alert(`"${title}"-এর জন্য রিকোয়েস্ট 'আমার' ট্যাবে সংরক্ষিত হয়েছে। সরাসরি কল বা WhatsApp-এও যোগাযোগ করতে পারেন।`);
+    }
+
+    function deleteMinePost(cat, idx) {
+      if (!userSubmissions[cat]) return;
+      userSubmissions[cat].splice(idx, 1);
+      localStorage.setItem("pabnaUserData", JSON.stringify(userSubmissions));
+      renderResults();
+    }
+
     function toggleSave(title, meta, phone, area, tag) {
       const idx = savedItems.findIndex(x => x.title === title);
       if (idx > -1) savedItems.splice(idx, 1);
@@ -338,8 +455,24 @@
       renderResults();
     }
 
+    function copyPhone(phone) {
+      if (!phone) return;
+      navigator.clipboard?.writeText(phone);
+      alert(`নম্বর কপি হয়েছে: ${phone}`);
+    }
+
     function reportItem(title) {
-      alert(`"${title}" সম্পর্কে ভুল তথ্যের রিপোর্ট নোট করা হয়েছে। শীঘ্রই যাচাই করা হবে।`);
+      alert(`"${title}" সম্পর্কে রিপোর্ট নোট করা হয়েছে।`);
+    }
+
+    function exportUserJSON() {
+      const blob = new Blob([JSON.stringify(userSubmissions, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "pabna-user-submissions.json";
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function renderResults() {
@@ -350,27 +483,31 @@
         ? getAllCombined().filter(x => (x.title + x.meta + (x.tag || "") + (x.area || "")).toLowerCase().includes(q))
         : getCombinedList(activeCategory);
 
-      if (activeArea !== "সব এলাকা" && activeCategory !== "saved") {
+      if (activeArea !== "সব এলাকা" && !["saved", "mine"].includes(activeCategory)) {
         list = list.filter(x => !x.area || x.area === "সব এলাকা" || x.area === activeArea);
       }
 
       const catObj = categories.find(c => c.id === activeCategory);
       const heading = q
-        ? (currentLang === "en" ? `Search: "${q}"` : `সার্চ ফলাফল: "${q}"`)
-        : activeCategory === "saved"
-          ? (currentLang === "en" ? "Saved Bookmarks" : "সেভ করা তালিকা")
-          : (currentLang === "en" ? catObj?.en : `পাবনার ${catObj?.bn || "তথ্য"}`);
+        ? `সার্চ ফলাফল: "${q}"`
+        : activeCategory === "saved" ? "সেভ করা তালিকা"
+        : activeCategory === "mine" ? "আমার পোস্ট ও রিকোয়েস্ট"
+        : `পাবনার ${catObj?.bn || "তথ্য"}`;
 
       areaEl.innerHTML = `
         <div class="banner-blue">
-          <h3>${heading}</h3>
-          <p style="opacity:0.9;font-size:0.9rem;margin-top:3px;">${activeArea} • ${list.length}টি এন্ট্রি</p>
+          <div>
+            <h3>${heading}</h3>
+            <p style="opacity:0.9;font-size:0.86rem;">${activeArea} • ${list.length}টি এন্ট্রি</p>
+          </div>
+          <button class="export-btn" onclick="exportUserJSON()">⬇ JSON</button>
         </div>
         ${list.map(item => {
           const isSaved = savedItems.some(s => s.title === item.title);
           const cleanPhone = (item.phone || "").replace(/[^0-9]/g, "");
           const waPhone = cleanPhone.startsWith("01") ? "88" + cleanPhone : cleanPhone;
           const mapUrl = item.map ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map)}` : "";
+          const canDelete = activeCategory === "mine" && typeof item._idx === "number";
 
           return `
             <div class="item-card ${item.featured ? 'featured' : ''}">
@@ -379,16 +516,17 @@
               <div class="badges">
                 <span class="tag">${item.tag || "তথ্য"}</span>
                 ${item.featured ? `<span class="tag tag-feat">✓ Verified</span>` : ""}
+                ${item.provider ? `<span class="tag tag-pro">${item.provider}</span>` : ""}
                 ${item.isUser ? `<span class="tag tag-user">নতুন যোগ</span>` : ""}
               </div>
               <div class="actions">
                 ${cleanPhone ? `<a class="act-btn act-call" href="tel:${cleanPhone}">📞 কল</a>` : ""}
+                ${cleanPhone ? `<button class="act-btn" onclick='copyPhone(${JSON.stringify(cleanPhone)})'>📋 কপি</button>` : ""}
                 ${cleanPhone.startsWith("01") ? `<a class="act-btn act-wa" target="_blank" href="https://wa.me/${waPhone}">💬 WhatsApp</a>` : ""}
+                ${activeCategory === "services" ? `<button class="act-btn act-book" onclick='requestService(${JSON.stringify(item.title)},${JSON.stringify(item.area || "")})'>🛠 সেবা নিন</button>` : ""}
                 ${mapUrl ? `<a class="act-btn" target="_blank" href="${mapUrl}">📍 Map</a>` : ""}
-                <button class="act-btn act-save ${isSaved ? 'saved' : ''}" onclick='toggleSave(${JSON.stringify(item.title)},${JSON.stringify(item.meta)},${JSON.stringify(item.phone || "")},${JSON.stringify(item.area || "")},${JSON.stringify(item.tag || "")})'>
-                  ${isSaved ? "★ সেভড" : "☆ সেভ"}
-                </button>
-                <button class="act-btn act-report" onclick='reportItem(${JSON.stringify(item.title)})'>⚠ রিপোর্ট</button>
+                <button class="act-btn act-save ${isSaved ? 'saved' : ''}" onclick='toggleSave(${JSON.stringify(item.title)},${JSON.stringify(item.meta)},${JSON.stringify(item.phone || "")},${JSON.stringify(item.area || "")},${JSON.stringify(item.tag || "")})'>${isSaved ? "★ সেভড" : "☆ সেভ"}</button>
+                ${canDelete ? `<button class="act-btn act-del" onclick='deleteMinePost(${JSON.stringify(item._cat)},${item._idx})'>🗑 মুছুন</button>` : `<button class="act-btn act-report" onclick='reportItem(${JSON.stringify(item.title)})'>⚠ রিপোর্ট</button>`}
               </div>
             </div>
           `;
@@ -396,8 +534,12 @@
       `;
     }
 
-    function openModal() { document.getElementById("addModal").classList.add("open"); }
-    function closeModal() { document.getElementById("addModal").classList.remove("open"); }
+    function openAddModal(defaultCat = "rent") {
+      document.getElementById("inCat").value = defaultCat;
+      document.getElementById("addModal").classList.add("open");
+    }
+    function openProviderModal() { document.getElementById("providerModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function saveSubmission(e) {
       e.preventDefault();
@@ -407,16 +549,35 @@
         meta: document.getElementById("inMeta").value.trim(),
         area: document.getElementById("inArea").value,
         phone: document.getElementById("inPhone").value.trim(),
-        tag: "Pending",
+        tag: currentUser ? `${currentUser.name}` : "ইউজার পোস্ট",
         isUser: true
       };
       if (!userSubmissions[cat]) userSubmissions[cat] = [];
       userSubmissions[cat].unshift(entry);
       localStorage.setItem("pabnaUserData", JSON.stringify(userSubmissions));
-
       e.target.reset();
-      closeModal();
+      closeModal("addModal");
       selectCategory(cat);
+    }
+
+    function saveProvider(e) {
+      e.preventDefault();
+      const trade = document.getElementById("proTrade").value;
+      const entry = {
+        title: `${document.getElementById("proName").value.trim()} (${trade})`,
+        meta: document.getElementById("proMeta").value.trim(),
+        area: document.getElementById("proArea").value,
+        phone: document.getElementById("proPhone").value.trim(),
+        tag: trade,
+        provider: "সেবাদাতা প্রোফাইল",
+        isUser: true
+      };
+      if (!userSubmissions.services) userSubmissions.services = [];
+      userSubmissions.services.unshift(entry);
+      localStorage.setItem("pabnaUserData", JSON.stringify(userSubmissions));
+      e.target.reset();
+      closeModal("providerModal");
+      selectCategory("services");
     }
 
     function setLang(lang) {
@@ -424,16 +585,18 @@
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
       document.getElementById("btnBn").classList.toggle("active", lang === "bn");
       document.getElementById("brandTitle").textContent = lang === "en" ? "Amar Pabna" : "আমার পাবনা";
-      document.getElementById("searchInput").placeholder = lang === "en" ? "Hospital, blood, doctor, rent..." : "হাসপাতাল, রক্ত, ডাক্তার, বাসা ভাড়া...";
+      document.getElementById("searchInput").placeholder = lang === "en" ? "Hospital, plumber, blood, rent..." : "হাসপাতাল, প্লাম্বার, রক্ত, ডাক্তার, বাসা ভাড়া...";
       document.getElementById("searchBtn").textContent = lang === "en" ? "Search" : "খুঁজুন";
       document.getElementById("navHome").textContent = lang === "en" ? "Home" : "হোম";
+      document.getElementById("navServices").textContent = lang === "en" ? "Services" : "সেবা";
       document.getElementById("navBlood").textContent = lang === "en" ? "Blood" : "রক্ত";
       document.getElementById("navSaved").textContent = lang === "en" ? "Saved" : "সেভড";
-      document.getElementById("navEmergency").textContent = lang === "en" ? "Emergency" : "জরুরি";
+      document.getElementById("navMine").textContent = lang === "en" ? "Mine" : "আমার";
       renderCategories();
       renderResults();
     }
 
+    updateAccountUI();
     initSlider();
     renderCategories();
     renderAreas();
