@@ -1,0 +1,20 @@
+{
+  "name": "আমার পাবনা — সিটি ডিরেক্টরি",
+  "short_name": "আমার পাবনা",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#0f4c92",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/0f4c92/ffffff?text=%E0%A6%AA%E0%A6%BE",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/0f4c92/ffffff?text=%E0%A6%AA%E0%A6%BE",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
